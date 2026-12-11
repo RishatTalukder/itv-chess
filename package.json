@@ -1,13 +1,12 @@
 {
   "name": "itv-chess",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An open-source chess platform and AlphaZero-inspired chess engine.",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "pnpm --filter @itv/chess-web dev",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "packageManager": "pnpm@10.29.3"
 }
