@@ -20,12 +20,12 @@ const App = () => {
       <p>Hello, Please Play with the AI and help me improve the model</p>
 
       <div className="w-1/3">
-        <div className="flex">
 
-          {/* row notations */}
+        <div className="flex items-stretch">
+          {/* Rank notations */}
           <div className="grid grid-rows-8 w-6">
-            {row_notations.map((notation, index) => (
-              <div key={index} className="text-center bg-gray-200 border">
+            {row_notations.map((notation) => (
+              <div key={notation} className="flex items-center justify-center">
                 {notation}
               </div>
             ))}
@@ -49,16 +49,16 @@ const App = () => {
                 )),
               )}
             </div>
-
-            {/* column notations */}
-            <div className="grid grid-cols-8">
-              {column_notations.map((notation, index) => (
-                <div key={index} className="text-center bg-gray-200 border">
-                  {notation}
-                </div>
-              ))}
-            </div>
           </div>
+        </div>
+
+        {/* File notations — outside the flex container */}
+        <div className="grid grid-cols-8 ml-6">
+          {column_notations.map((notation) => (
+            <div key={notation} className="text-center">
+              {notation}
+            </div>
+          ))}
         </div>
       </div>
     </div>
