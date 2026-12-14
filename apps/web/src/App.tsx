@@ -15,7 +15,7 @@ const App = () => {
   return (
     <div>
       <p>Hello, Please Play with the AI and help me improve the model</p>
-      <div className="w-3/4">
+      <div className="w-1/3">
         <div className="grid grid-cols-8">
           {board.map((row, rowIndex) =>
             row.map((col, colIndex) => (
@@ -23,8 +23,8 @@ const App = () => {
                 key={`${rowIndex}-${colIndex}`}
                 className={`aspect-square w-full ${
                   (rowIndex + colIndex) % 2 === 0
-                    ? "bg-black"
-                    : "bg-white"
+                    ? "bg-white"
+                    : "bg-gray-800"
                 }`}
               >
                 {rowIndex}-{colIndex}
