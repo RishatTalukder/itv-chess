@@ -25,7 +25,7 @@ const App = () => {
           {/* row notations */}
           <div className="grid grid-rows-8 w-6">
             {row_notations.map((notation, index) => (
-              <div key={index} className="flex items-center justify-center">
+              <div key={index} className="text-center bg-gray-200 border">
                 {notation}
               </div>
             ))}
@@ -53,14 +53,12 @@ const App = () => {
             {/* column notations */}
             <div className="grid grid-cols-8">
               {column_notations.map((notation, index) => (
-                <div key={index} className="text-center">
+                <div key={index} className="text-center bg-gray-200 border">
                   {notation}
                 </div>
               ))}
             </div>
           </div>
-
-          {/* column notations */}
         </div>
       </div>
     </div>
