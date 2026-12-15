@@ -40,11 +40,11 @@ const App = () => {
                     key={`${rowIndex}-${colIndex}`}
                     className={`aspect-square w-full ${
                       (rowIndex + colIndex) % 2 === 0
-                        ? "bg-white"
-                        : "bg-gray-800"
+                        ? "bg-[#EEEED2]"
+                        : "bg-[#769656]"
                     }`}
                   >
-                    {rowIndex}-{colIndex}
+                    {/* {rowIndex}-{colIndex} */}
                   </div>
                 )),
               )}
