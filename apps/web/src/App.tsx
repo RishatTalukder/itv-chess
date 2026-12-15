@@ -1,19 +1,22 @@
 import React from "react";
+import useGameStore from "./store/gameStore";
 
 const App = () => {
-  const board = [
-    [null, null, null, null, null, null, null, null],
-    [null, null, null, null, null, null, null, null],
-    [null, null, null, null, null, null, null, null],
-    [null, null, null, null, null, null, null, null],
-    [null, null, null, null, null, null, null, null],
-    [null, null, null, null, null, null, null, null],
-    [null, null, null, null, null, null, null, null],
-    [null, null, null, null, null, null, null, null],
-  ];
+  // const board = [
+  //   [null, null, null, null, null, null, null, null],
+  //   [null, null, null, null, null, null, null, null],
+  //   [null, null, null, null, null, null, null, null],
+  //   [null, null, null, null, null, null, null, null],
+  //   [null, null, null, null, null, null, null, null],
+  //   [null, null, null, null, null, null, null, null],
+  //   [null, null, null, null, null, null, null, null],
+  //   [null, null, null, null, null, null, null, null],
+  // ];
 
   const column_notations = ["a", "b", "c", "d", "e", "f", "g", "h"];
   const row_notations = ["8", "7", "6", "5", "4", "3", "2", "1"];
+
+  const board = useGameStore((state)=>state.board);
 
   return (
     <div>
