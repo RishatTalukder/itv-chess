@@ -1,10 +1,13 @@
 import { ChessSquare } from './ChessSquare';
 
 import { BoardFileNotations, BoardRankNotations } from "./BoardNotations";
-import useGameStore from "../store/gameStore";
 
-const ChessBoard = () => {
-  const board = useGameStore((state) => state.board);
+type BoardProps = {
+  board: (string | null)[][];
+};
+
+const ChessBoard = ({board}: BoardProps) => {
+
   return (
     <>
       <div className="flex items-stretch">
