@@ -1,20 +1,8 @@
 import React from "react";
 import useGameStore from "./store/gameStore";
+import { BoardFileNotations, BoardRankNotations } from "./components/BoardNotations";
 
 const App = () => {
-  // const board = [
-  //   [null, null, null, null, null, null, null, null],
-  //   [null, null, null, null, null, null, null, null],
-  //   [null, null, null, null, null, null, null, null],
-  //   [null, null, null, null, null, null, null, null],
-  //   [null, null, null, null, null, null, null, null],
-  //   [null, null, null, null, null, null, null, null],
-  //   [null, null, null, null, null, null, null, null],
-  //   [null, null, null, null, null, null, null, null],
-  // ];
-
-  const column_notations = ["a", "b", "c", "d", "e", "f", "g", "h"];
-  const row_notations = ["8", "7", "6", "5", "4", "3", "2", "1"];
 
   const board = useGameStore((state)=>state.board);
 
@@ -26,13 +14,7 @@ const App = () => {
 
         <div className="flex items-stretch">
           {/* Rank notations */}
-          <div className="grid grid-rows-8 w-6">
-            {row_notations.map((notation) => (
-              <div key={notation} className="flex items-center justify-center">
-                {notation}
-              </div>
-            ))}
-          </div>
+          <BoardRankNotations />
 
           {/* chessboard */}
           <div className="flex-1">
@@ -56,13 +38,7 @@ const App = () => {
         </div>
 
         {/* File notations — outside the flex container */}
-        <div className="grid grid-cols-8 ml-6">
-          {column_notations.map((notation) => (
-            <div key={notation} className="text-center">
-              {notation}
-            </div>
-          ))}
-        </div>
+        <BoardFileNotations />
       </div>
     </div>
   );
