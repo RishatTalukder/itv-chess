@@ -1,4 +1,4 @@
-import { ChessSquare } from './ChessSquare';
+import { ChessSquare } from "@itv/chess-ui";
 
 import { BoardFileNotations, BoardRankNotations } from "./BoardNotations";
 

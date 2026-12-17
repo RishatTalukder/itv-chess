@@ -1,0 +1,1 @@
+export { ChessSquare } from "./ChessSquare";
