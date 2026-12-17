@@ -1,5 +1,6 @@
 import useGameStore from "./store/gameStore";
-import ChessBoard from "./components/ChessBoard";
+import ChessBoard from "@itv/chess-ui";
+
 
 const App = () => {
   const board = useGameStore((state)=>state.board)
