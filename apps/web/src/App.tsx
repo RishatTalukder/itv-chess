@@ -10,7 +10,7 @@ const App = () => {
       <p>Hello, Please Play with the AI and help me improve the model</p>
 
       <div className="w-1/3">
-        <ChessBoard board={board} />
+        <ChessBoard />
       </div>
     </div>
   );
