@@ -1,10 +1,10 @@
 import { create } from "zustand";
 
-type GameState = {
+export type GameState = {
   board: (piece | null)[][];
 };
 
-type piece = {
+export type piece = {
   type: "pawn" | "rook" | "knight" | "bishop" | "queen" | "king";
   color: "white" | "black";
 };
