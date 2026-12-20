@@ -22,7 +22,7 @@ const ChessBoard = () => {
           <div className="grid grid-cols-8">
             {board.map((row, rowIndex: number) =>
               row.map((col, colIndex: number) => (
-                <ChessSquare   rowIndex={rowIndex} colIndex={colIndex}  />
+                <ChessSquare key={`${rowIndex}-${colIndex}`}  rowIndex={rowIndex} colIndex={colIndex}  />
               )),
             )}
           </div>

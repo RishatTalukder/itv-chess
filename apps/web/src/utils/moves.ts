@@ -10,7 +10,7 @@ const moveGenerators = {
   king: () => {},
 };
 
-export const getPosiibleMoves = (
+export const getPosibleMoves = (
   board: GameState["board"],
   row: number,
   col: number,
