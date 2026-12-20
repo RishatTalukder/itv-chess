@@ -2,6 +2,8 @@ import { create } from "zustand";
 
 export type GameState = {
   board: (piece | null)[][];
+  moves: number[][];
+  setPawnMoves: (moves: number[][]) => void;
 };
 
 export type piece = {
@@ -56,6 +58,8 @@ const useGameStore = create<GameState>((set) => ({
       { type: "rook", color: "white" },
     ],
   ],
+  moves: [],
+  setPawnMoves: (moves) => set((state) => ({ ...state, moves })),
 }));
 
 export default useGameStore;

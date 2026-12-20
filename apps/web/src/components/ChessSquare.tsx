@@ -8,17 +8,18 @@ export function ChessSquare({
   rowIndex: number;
   colIndex: number;
 }) {
-  const board = useGameStore((state) => state.board);
+  const { board, moves, setPawnMoves} = useGameStore();
   const piece = board[rowIndex][colIndex];
 
   const onSquareClick = ()=>{
-    console.log(getPosibleMoves(board, rowIndex, colIndex))
+    setPawnMoves(getPosibleMoves(board, rowIndex, colIndex))
+    console.log("moves", moves)
   }
 
   return (
     <div
       key={`${rowIndex}-${colIndex}`}
-      className={`aspect-square w-full ${(rowIndex + colIndex) % 2 === 0 ? "bg-[#EEEED2]" : "bg-[#769656]"}`}
+      className={`aspect-square w-full ${(rowIndex + colIndex) % 2 === 0 ? "bg-[#EEEED2]" : "bg-[#769656]"} ${moves.some((move) => move[0] === rowIndex && move[1] === colIndex) ? "bg-red-500" : ""}`}
       onClick={onSquareClick}
     >
       {piece && (
