@@ -10,18 +10,16 @@ const moveGenerators = {
   king: () => {},
 };
 
-const getPosiibleMoves = (
+export const getPosiibleMoves = (
   board: GameState["board"],
   row: number,
   col: number,
 ) => {
-  const piece = board[row]?.[col];
+  const piece = board[row][col];
 
   if (!piece) return [];
 
   const moveGenerator = moveGenerators[piece.type];
-
-  if (!moveGenerator) return [];
 
   return moveGenerator(board, row, col);
 };
