@@ -15,5 +15,5 @@ export const getPawnMoves = (
 
   if (board[nextRow][col] !== null) return [];
 
-  return [[nextRow, col]];
+  return [[nextRow, col], [row, col]];
 };

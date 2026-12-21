@@ -8,13 +8,12 @@ export function ChessSquare({
   rowIndex: number;
   colIndex: number;
 }) {
-  const { board, moves, setPawnMoves} = useGameStore();
+  const { board, moves, setPawnMoves } = useGameStore();
   const piece = board[rowIndex][colIndex];
 
-  const onSquareClick = ()=>{
-    setPawnMoves(getPosibleMoves(board, rowIndex, colIndex))
-    console.log("moves", moves)
-  }
+  const onSquareClick = () => {
+    setPawnMoves(getPosibleMoves(board, rowIndex, colIndex) || []);
+  };
 
   return (
     <div
