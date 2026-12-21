@@ -16,7 +16,12 @@ export function ChessSquare({
   );
 
   const onSquareClick = () => {
+    if (piece){
     setPawnMoves(getPosibleMoves(board, rowIndex, colIndex) || []);
+    }
+    else {
+      setPawnMoves([])
+    }
   };
 
   return (
