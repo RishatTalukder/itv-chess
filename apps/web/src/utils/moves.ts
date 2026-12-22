@@ -17,7 +17,7 @@ export const getPosibleMoves = (
 ) => {
   const piece = board[row][col];
 
-  if (!piece) return [[row, col]];
+  if (!piece) return [];
 
   const moveGenerator = moveGenerators[piece.type];
 

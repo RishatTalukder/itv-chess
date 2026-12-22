@@ -8,29 +8,36 @@ export function ChessSquare({
   rowIndex: number;
   colIndex: number;
 }) {
-  const { board, moves, setPawnMoves } = useGameStore();
+  const { board, moves, setMoves, selectedSquare, setSelectedSquare } =
+    useGameStore();
   const piece = board[rowIndex][colIndex];
 
   const isPossibleMove = moves.some(
     (move) => move[0] === rowIndex && move[1] === colIndex,
   );
 
+  const isSelected =
+    selectedSquare[0] === rowIndex && selectedSquare[1] === colIndex;
+
   const onSquareClick = () => {
-    if (piece){
-    setPawnMoves(getPosibleMoves(board, rowIndex, colIndex) || []);
-    }
-    else {
-      setPawnMoves([])
+    if (piece) {
+      setMoves(getPosibleMoves(board, rowIndex, colIndex) || []);
+      setSelectedSquare([rowIndex, colIndex]);
+    } else {
+      setMoves([]);
+      setSelectedSquare([]);
     }
   };
 
   return (
     <div
       key={`${rowIndex}-${colIndex}`}
-      className={`relative aspect-square w-full ${(rowIndex + colIndex) % 2 === 0 ? "bg-[#EEEED2]" : "bg-[#769656]"}`}
+      className={`relative aspect-square w-full ${
+        (rowIndex + colIndex) % 2 === 0 ? "bg-[#EEEED2]" : "bg-[#769656]"
+      }`}
       onClick={onSquareClick}
     >
-      {isPossibleMove && (
+      {(isPossibleMove || isSelected) && (
         <div className="absolute inset-0 flex items-center justify-center bg-red-400/50 pointer-events-none">
           {piece ? (
             <div className="w-full h-full rounded-full border-[5px] border-black/20" />
