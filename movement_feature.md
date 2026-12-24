@@ -4,8 +4,8 @@
 
 ## **1. Basic Piece Movement**
 
-- Pawn — one square forward (basic movement).
-- Pawn — two squares forward on its first move.
+- Pawn — one square forward (basic movement). done
+- Pawn — two squares forward on its first move. done
 - Pawn — diagonal captures.
 - Rook — horizontal and vertical movement.
 - Bishop — diagonal movement.
