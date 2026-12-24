@@ -1,13 +1,13 @@
 import React from "react";
 import useGameStore from "../store/gameStore";
 import { getPosibleMoves } from "../utils/moves";
-export function ChessSquare({
-  rowIndex,
-  colIndex,
-}: {
+
+export type ChessSquareProps = {
   rowIndex: number;
   colIndex: number;
-}) {
+};
+
+export function ChessSquare({ rowIndex, colIndex }: ChessSquareProps) {
   const { board, moves, setMoves, selectedSquare, setSelectedSquare } =
     useGameStore();
   const piece = board[rowIndex][colIndex];
@@ -20,6 +20,13 @@ export function ChessSquare({
     selectedSquare[0] === rowIndex && selectedSquare[1] === colIndex;
 
   const onSquareClick = () => {
+
+    if(isSelected) {
+      setMoves([]);
+      setSelectedSquare([]);
+      return;
+    }
+
     if (piece) {
       setMoves(getPosibleMoves(board, rowIndex, colIndex) || []);
       setSelectedSquare([rowIndex, colIndex]);
@@ -32,12 +39,15 @@ export function ChessSquare({
   return (
     <div
       key={`${rowIndex}-${colIndex}`}
-      className={`relative aspect-square w-full ${
-        (rowIndex + colIndex) % 2 === 0 ? "bg-[#EEEED2]" : "bg-[#769656]"
-      }`}
+      className={`relative aspect-square w-full 
+        ${(rowIndex + colIndex) % 2 === 0 ? "bg-[#EEEED2]" : "bg-[#769656]"}`}
       onClick={onSquareClick}
     >
-      {(isPossibleMove || isSelected) && (
+      {isSelected && (
+        <div className="absolute inset-0 bg-yellow-300/50 w-full h-full rounded-full border-[5px] border-black/20" />
+      )}
+
+      {isPossibleMove && (
         <div className="absolute inset-0 flex items-center justify-center bg-red-400/50 pointer-events-none">
           {piece ? (
             <div className="w-full h-full rounded-full border-[5px] border-black/20" />
