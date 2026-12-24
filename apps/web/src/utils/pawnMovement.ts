@@ -5,6 +5,7 @@ export const getPawnMoves = (
   row: number,
   col: number,
 ) => {
+  const startingRows = [6,1];
   const pawn = board[row][col];
 
   const direction = pawn!.color === "white" ? -1 : 1;
@@ -15,5 +16,11 @@ export const getPawnMoves = (
 
   if (board[nextRow][col] !== null) return [];
 
-  return [[nextRow, col]];
+  const availablePositions = [[nextRow, col]]
+
+  if (startingRows.includes(row) && board[row + direction*2][col] === null) {
+    availablePositions.push([row + direction*2, col]);
+  }
+
+  return availablePositions;
 };
