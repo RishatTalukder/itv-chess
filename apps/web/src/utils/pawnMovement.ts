@@ -25,7 +25,7 @@ const getDoubleStepMove = (
   col: number,
   color: "white" | "black",
   direction: number,
-) =>{
+) => {
   const startingRow = color === "white" ? 6 : 1;
 
   const nextRow = row + direction * 2;
@@ -38,7 +38,33 @@ const getDoubleStepMove = (
     return [nextRow, col];
   }
   return null;
-}
+};
+
+const getDiagonalMove = (
+  board: GameState["board"],
+  row: number,
+  col: number,
+  direction: number,
+  color: "white" | "black",
+) => {
+  const colOffset = [-1, 1];
+  const captures: [number, number][] = [];
+  const nextRow = row + direction;
+
+  for (const offset of colOffset) {
+    const target = col + offset;
+
+    if (!isWithinBounds(nextRow, target)) continue;
+
+    const targetPiece = board[nextRow][target];
+
+    if (targetPiece && targetPiece.color !== color) {
+      captures.push([nextRow, target]);
+    }
+  }
+
+  return captures;
+};
 
 export const getPawnMoves = (
   board: GameState["board"],
@@ -57,12 +83,22 @@ export const getPawnMoves = (
   if (singleStepMove) {
     moves.push(singleStepMove);
 
-    const doubleStepMove = getDoubleStepMove(board, row, col, pawn!.color, direction);
+    const doubleStepMove = getDoubleStepMove(
+      board,
+      row,
+      col,
+      pawn!.color,
+      direction,
+    );
 
     if (doubleStepMove) {
       moves.push(doubleStepMove);
     }
   }
+
+  const diagonalMoves = getDiagonalMove(board, row, col, direction, pawn!.color);
+
+  moves.push(...diagonalMoves);
 
   return moves;
 };
