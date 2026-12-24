@@ -8,7 +8,7 @@ export type ChessSquareProps = {
 };
 
 export function ChessSquare({ rowIndex, colIndex }: ChessSquareProps) {
-  const { board, moves, setMoves, selectedSquare, setSelectedSquare } =
+  const { board, moves, setMoves, selectedSquare, setSelectedSquare, movePiece } =
     useGameStore();
   const piece = board[rowIndex][colIndex];
 
@@ -24,6 +24,11 @@ export function ChessSquare({ rowIndex, colIndex }: ChessSquareProps) {
     if(isSelected) {
       setMoves([]);
       setSelectedSquare([]);
+      return;
+    }
+
+    if (selectedSquare.length === 2 && isPossibleMove){
+      movePiece(selectedSquare, [rowIndex, colIndex]);
       return;
     }
 

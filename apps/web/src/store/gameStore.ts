@@ -6,6 +6,7 @@ export type GameState = {
   setMoves: (moves: number[][]) => void;
   selectedSquare: number[];
   setSelectedSquare: (selectedSquare: number[]) => void;
+  movePiece: (from: number[], to: number[]) => void;
 };
 
 export type piece = {
@@ -60,6 +61,21 @@ const useGameStore = create<GameState>((set) => ({
       { type: "rook", color: "white" },
     ],
   ],
+  movePiece: (from, to) => {
+    set((state) => {
+      const board = [...state.board];
+      const [fromRow, fromCol] = from;
+      const [toRow, toCol] = to;
+      board[toRow][toCol] = board[fromRow][fromCol];
+      board[fromRow][fromCol] = null;
+
+      return { 
+        board: board,
+        moves: [],
+        selectedSquare: [],
+      };
+    });
+  },
   selectedSquare: [],
   setSelectedSquare: (selectedSquare) =>
     set((state) => ({ ...state, selectedSquare })),
