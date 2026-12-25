@@ -14,6 +14,7 @@ export const getPosibleMoves = (
   board: GameState["board"],
   row: number,
   col: number,
+  lastMove: GameState["lastMove"]
 ) => {
   const piece = board[row][col];
 
@@ -23,5 +24,5 @@ export const getPosibleMoves = (
 
   const moveGenerator = moveGenerators[piece.type];
 
-  return moveGenerator(board, row, col);
+  return moveGenerator(board, row, col, lastMove);
 };

@@ -112,7 +112,7 @@ const useGameStore = create<GameState>((set) => ({
     set((state) => {
       if (row === null || col === null) return { ...state, moves: [] };
 
-      const possibleMoves = getPosibleMoves(state.board, row, col);
+      const possibleMoves = getPosibleMoves(state.board, row, col, state.lastMove);
       // logic for setting possible moves
       return { ...state, moves: possibleMoves || [] };
     }),

@@ -4,6 +4,38 @@ export const isWithinBounds = (row: number, col: number) => {
   return row >= 0 && row <= 7 && col >= 0 && col <= 7;
 };
 
+const getEnPassantMove = (
+  board: GameState["board"],
+  row: number,
+  col: number,
+  color: "white" | "black",
+  direction: number,
+  lastMove: GameState["lastMove"],
+) => {
+  if (!lastMove) return null;
+
+  const { from, to, piece } = lastMove;
+
+  if (piece.type !== "pawn" || piece.color === color) return null;
+
+  const movedTwoSteps = Math.abs(from[0] - to[0]) === 2;
+
+  if (!movedTwoSteps) return null;
+
+  const isAdjecent = to[0] === row && Math.abs(to[1] - col) === 1;
+
+  if (!isAdjecent) return null;
+
+  const targetRow = row + direction;
+
+  const targetCol = to[1];
+
+  return isWithinBounds(targetRow, targetCol) &&
+    board[targetRow][targetCol] === null
+    ? [targetRow, targetCol]
+    : null;
+};
+
 const getSingleStepMove = (
   board: GameState["board"],
   row: number,
@@ -70,6 +102,7 @@ export const getPawnMoves = (
   board: GameState["board"],
   row: number,
   col: number,
+  lastMove: GameState["lastMove"],
 ) => {
   // const startingRows = [6,1];
   const pawn = board[row][col];
@@ -105,6 +138,20 @@ export const getPawnMoves = (
   );
 
   moves.push(...diagonalMoves);
+
+  const enPassantMove = getEnPassantMove(
+    board,
+    row,
+    col,
+    pawn!.color,
+    direction,
+    lastMove,
+  )
+
+  if(enPassantMove) {
+    moves.push(enPassantMove)
+  }
+
 
   return moves;
 };
