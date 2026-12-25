@@ -96,7 +96,13 @@ export const getPawnMoves = (
     }
   }
 
-  const diagonalMoves = getDiagonalMove(board, row, col, direction, pawn!.color);
+  const diagonalMoves = getDiagonalMove(
+    board,
+    row,
+    col,
+    direction,
+    pawn!.color,
+  );
 
   moves.push(...diagonalMoves);
 

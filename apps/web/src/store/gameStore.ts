@@ -9,7 +9,14 @@ export type GameState = {
   setSelectedSquare: (selectedSquare: number[]) => void;
   movePiece: (from: number[], to: number[]) => void;
   setPossibleMoves: (row: number | null, col: number | null) => void;
+  lastMove: LastMove;
 };
+
+export type LastMove = {
+  from: number[];
+  to: number[];
+  piece: piece;
+} | null;
 
 export type piece = {
   type: "pawn" | "rook" | "knight" | "bishop" | "queen" | "king";
@@ -68,16 +75,34 @@ const useGameStore = create<GameState>((set) => ({
       const board = state.board.map((row) => [...row]);
       const [fromRow, fromCol] = from;
       const [toRow, toCol] = to;
-      board[toRow][toCol] = board[fromRow][fromCol];
+      
+      const movingPiece = board[fromRow][fromCol];
+
+      if (
+        movingPiece?.type === "pawn" &&
+        fromCol !== toCol &&
+        board[toRow][toCol] === null
+      ) {
+        board[fromRow][toCol] = null;
+      }
+
+      board[toRow][toCol] = movingPiece;
       board[fromRow][fromCol] = null;
 
       return {
         board: board,
         moves: [],
         selectedSquare: [],
+        lastMove: {
+          from: from,
+          to: to,
+          piece: movingPiece!,
+        }
       };
     });
   },
+  lastMove: null,
+
   selectedSquare: [],
   setSelectedSquare: (selectedSquare) =>
     set((state) => ({ ...state, selectedSquare })),
