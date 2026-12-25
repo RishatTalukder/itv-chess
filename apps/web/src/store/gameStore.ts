@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { getPosibleMoves } from "../utils/moves";
 
 export type GameState = {
   board: (piece | null)[][];
@@ -7,6 +8,7 @@ export type GameState = {
   selectedSquare: number[];
   setSelectedSquare: (selectedSquare: number[]) => void;
   movePiece: (from: number[], to: number[]) => void;
+  setPossibleMoves: (row: number | null, col: number | null) => void;
 };
 
 export type piece = {
@@ -69,7 +71,7 @@ const useGameStore = create<GameState>((set) => ({
       board[toRow][toCol] = board[fromRow][fromCol];
       board[fromRow][fromCol] = null;
 
-      return { 
+      return {
         board: board,
         moves: [],
         selectedSquare: [],
@@ -81,6 +83,14 @@ const useGameStore = create<GameState>((set) => ({
     set((state) => ({ ...state, selectedSquare })),
   moves: [],
   setMoves: (moves) => set((state) => ({ ...state, moves })),
+  setPossibleMoves: (row, col) =>
+    set((state) => {
+      if (row === null || col === null) return { ...state, moves: [] };
+
+      const possibleMoves = getPosibleMoves(state.board, row, col);
+      // logic for setting possible moves
+      return { ...state, moves: possibleMoves || [] };
+    }),
 }));
 
 export default useGameStore;
