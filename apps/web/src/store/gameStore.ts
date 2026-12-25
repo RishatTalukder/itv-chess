@@ -75,7 +75,7 @@ const useGameStore = create<GameState>((set) => ({
       const board = state.board.map((row) => [...row]);
       const [fromRow, fromCol] = from;
       const [toRow, toCol] = to;
-      
+
       const movingPiece = board[fromRow][fromCol];
 
       if (
@@ -97,7 +97,7 @@ const useGameStore = create<GameState>((set) => ({
           from: from,
           to: to,
           piece: movingPiece!,
-        }
+        },
       };
     });
   },
@@ -112,7 +112,12 @@ const useGameStore = create<GameState>((set) => ({
     set((state) => {
       if (row === null || col === null) return { ...state, moves: [] };
 
-      const possibleMoves = getPosibleMoves(state.board, row, col, state.lastMove);
+      const possibleMoves = getPosibleMoves(
+        state.board,
+        row,
+        col,
+        state.lastMove,
+      );
       // logic for setting possible moves
       return { ...state, moves: possibleMoves || [] };
     }),
