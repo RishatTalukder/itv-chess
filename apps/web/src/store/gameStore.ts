@@ -63,7 +63,7 @@ const useGameStore = create<GameState>((set) => ({
   ],
   movePiece: (from, to) => {
     set((state) => {
-      const board = [...state.board];
+      const board = state.board.map((row) => [...row]);
       const [fromRow, fromCol] = from;
       const [toRow, toCol] = to;
       board[toRow][toCol] = board[fromRow][fromCol];

@@ -1,3 +1,119 @@
+# **Chess Movement Implementation Checklist**
+
+## **1. Pawn**
+
+- [x] Move one square forward.
+- [x] Move two squares forward on its first move.
+- [x] Cannot move forward if the destination is occupied.
+- [x] Capture diagonally.
+- [x] Cannot capture diagonally if the destination is empty (except en passant).
+- [x] Cannot capture its own pieces.
+- [x] Cannot move outside the board.
+- [ ] En passant capture.
+- [ ] Promotion when reaching the opposite end.
+- [ ] Promotion choices: Queen, Rook, Bishop, Knight.
+
+## **2. Rook**
+
+- [ ] Move horizontally.
+- [ ] Move vertically.
+- [ ] Move multiple squares in one direction.
+- [ ] Cannot move through occupied squares.
+- [ ] Can capture opponent pieces.
+- [ ] Cannot capture own pieces.
+- [ ] Stop movement at the first occupied square.
+- [ ] Cannot move outside the board.
+
+## **3. Bishop**
+
+- [ ] Move diagonally in all four directions.
+- [ ] Move multiple squares diagonally.
+- [ ] Cannot move through occupied squares.
+- [ ] Can capture opponent pieces.
+- [ ] Cannot capture own pieces.
+- [ ] Stop movement at the first occupied square.
+- [ ] Cannot move outside the board.
+
+## **4. Knight**
+
+- [ ] Move in an L-shaped pattern.
+- [ ] Move in all eight possible directions.
+- [ ] Can jump over other pieces.
+- [ ] Can capture opponent pieces.
+- [ ] Cannot capture own pieces.
+- [ ] Cannot move outside the board.
+
+## **5. Queen**
+
+- [ ] Move horizontally.
+- [ ] Move vertically.
+- [ ] Move diagonally.
+- [ ] Move multiple squares in any allowed direction.
+- [ ] Cannot move through occupied squares.
+- [ ] Can capture opponent pieces.
+- [ ] Cannot capture own pieces.
+- [ ] Stop movement at the first occupied square.
+- [ ] Cannot move outside the board.
+
+## **6. King**
+
+- [ ] Move one square horizontally.
+- [ ] Move one square vertically.
+- [ ] Move one square diagonally.
+- [ ] Can capture opponent pieces.
+- [ ] Cannot capture own pieces.
+- [ ] Cannot move outside the board.
+- [ ] Cannot move into an attacked square.
+- [ ] Cannot move while leaving its own king in check.
+- [ ] Kingside castling.
+- [ ] Queenside castling.
+- [ ] Cannot castle if the king has moved.
+- [ ] Cannot castle if the relevant rook has moved.
+- [ ] Cannot castle while in check.
+- [ ] Cannot castle through an attacked square.
+- [ ] Cannot castle into an attacked square.
+
+## **7. General Movement Rules**
+
+- [ ] Prevent movement beyond board boundaries.
+- [ ] Prevent capturing own pieces.
+- [ ] Allow capturing opponent pieces.
+- [ ] Prevent sliding pieces from passing through other pieces.
+- [ ] Remove captured pieces from the board.
+- [ ] Update the board after a move.
+- [ ] Track whose turn it is.
+- [ ] Prevent consecutive moves by the same player.
+
+## **8. Check and Legal Move Validation**
+
+- [ ] Detect whether a king is in check.
+- [ ] Calculate squares attacked by opponent pieces.
+- [ ] Prevent moving into check.
+- [ ] Prevent exposing your own king to check.
+- [ ] Handle pinned pieces.
+- [ ] Handle discovered checks.
+- [ ] Handle double check.
+- [ ] Handle check evasion.
+- [ ] Detect checkmate.
+- [ ] Detect stalemate.
+
+## **9. Game State and Draw Rules**
+
+- [ ] Track king movement.
+- [ ] Track rook movement.
+- [ ] Track en passant target square.
+- [ ] Track half-move counter.
+- [ ] Track full-move counter.
+- [ ] Maintain move history.
+- [ ] Implement undo.
+- [ ] Implement redo.
+- [ ] Detect threefold repetition.
+- [ ] Detect fivefold repetition.
+- [ ] Detect the fifty-move rule.
+- [ ] Detect the seventy-five-move rule.
+- [ ] Detect insufficient material.
+- [ ] Support draw by agreement (multiplayer).
+
 
 
 # **Chess Movement Implementation Checklist**
