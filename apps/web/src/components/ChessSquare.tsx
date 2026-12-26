@@ -1,6 +1,7 @@
 import React from "react";
 import useGameStore from "../store/gameStore";
 import { getPosibleMoves } from "../utils/moves";
+import pawn from '../assets/pieces/pawn.svg'
 
 export type ChessSquareProps = {
   rowIndex: number;
@@ -64,7 +65,8 @@ export function ChessSquare({ rowIndex, colIndex }: ChessSquareProps) {
 
       {piece && (
         <div className="relative z-10 w-full h-full flex items-center justify-center">
-          {piece.type}
+          {/* {piece.type} */}
+          <img src={pawn} alt="" className="w-full h-full object-contain pointer-events-none"/>
         </div>
       )}
     </div>
