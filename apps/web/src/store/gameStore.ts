@@ -1,6 +1,5 @@
 import { create } from "zustand";
 import { getPosibleMoves } from "../utils/moves";
-import pawn from "../assets/pieces/pawn.svg"
 
 export type GameState = {
   board: (piece | null)[][];
