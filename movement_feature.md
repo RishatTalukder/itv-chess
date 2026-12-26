@@ -9,7 +9,7 @@
 - [x] Cannot capture diagonally if the destination is empty (except en passant).
 - [x] Cannot capture its own pieces.
 - [x] Cannot move outside the board.
-- [ ] En passant capture.
+- [x] En passant capture.
 - [ ] Promotion when reaching the opposite end.
 - [ ] Promotion choices: Queen, Rook, Bishop, Knight.
 

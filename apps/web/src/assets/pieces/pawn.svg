@@ -1,0 +1,44 @@
+<svg xmlns="http://w3.org" viewBox="0 0 100 100" width="200" height="200">
+  <defs>
+    <!-- Subtle shadow to ground the piece -->
+    <filter id="goofy-shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="1" dy="3" stdDeviation="2" flood-color="#1a1a2e" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#goofy-shadow)" stroke="#1e1b18" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- Chunky, slightly crooked base -->
+    <path d="M 18 90 C 16 80, 26 74, 34 74 L 66 74 C 74 74, 84 80, 82 90 Z" fill="#ffd166"/>
+    <ellipse cx="50" cy="74" rx="20" ry="4.5" fill="#f4a261"/>
+
+    <!-- Leaning, wobbly body -->
+    <path d="M 33 74 C 31 60, 41 50, 39 41 L 57 41 C 56 50, 69 60, 67 74 Z" fill="#ffd166"/>
+
+    <!-- Crooked collar ring -->
+    <rect x="33" y="36" width="30" height="6.5" rx="3.2" transform="rotate(-7 48 39)" fill="#ff9f1c"/>
+
+    <!-- Big lopsided head -->
+    <circle cx="48" cy="23" r="16.5" fill="#ffd166"/>
+
+    <!-- Single goofy sprout hair on top -->
+    <path d="M 46 6.5 C 43 1, 51 0, 52 5.5" fill="none" stroke-width="2.8"/>
+
+    <!-- Left Googly Eye (Big) -->
+    <circle cx="41" cy="20" r="6" fill="#ffffff" stroke-width="2.5"/>
+    <circle cx="42.5" cy="18.5" r="2.3" fill="#1e1b18" stroke="none"/>
+
+    <!-- Right Googly Eye (Smaller & derpy) -->
+    <circle cx="55.5" cy="22" r="4.5" fill="#ffffff" stroke-width="2.5"/>
+    <circle cx="54" cy="23.5" r="1.8" fill="#1e1b18" stroke="none"/>
+
+    <!-- Derpy crooked smile -->
+    <path d="M 39 29 Q 48 35 56 28.5" fill="none" stroke-width="2.6"/>
+
+    <!-- Single buck tooth -->
+    <rect x="46.5" y="31" width="4.2" height="4.5" rx="1" fill="#ffffff" stroke-width="2"/>
+
+    <!-- Cartoon shine highlight on head -->
+    <path d="M 36 14 A 11 11 0 0 1 42 10" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.8"/>
+  </g>
+</svg>

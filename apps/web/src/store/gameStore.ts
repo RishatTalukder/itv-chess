@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { getPosibleMoves } from "../utils/moves";
+import pawn from "../assets/pieces/pawn.svg"
 
 export type GameState = {
   board: (piece | null)[][];
@@ -70,6 +71,10 @@ const useGameStore = create<GameState>((set) => ({
       { type: "rook", color: "white" },
     ],
   ],
+  lastMove: null,
+  selectedSquare: [],
+  moves: [],
+
   movePiece: (from, to) => {
     set((state) => {
       const board = state.board.map((row) => [...row]);
@@ -101,12 +106,9 @@ const useGameStore = create<GameState>((set) => ({
       };
     });
   },
-  lastMove: null,
 
-  selectedSquare: [],
   setSelectedSquare: (selectedSquare) =>
     set((state) => ({ ...state, selectedSquare })),
-  moves: [],
   setMoves: (moves) => set((state) => ({ ...state, moves })),
   setPossibleMoves: (row, col) =>
     set((state) => {
