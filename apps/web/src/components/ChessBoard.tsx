@@ -1,7 +1,7 @@
 import { ChessSquare } from "./ChessSquare";
 import { BoardFileNotations, BoardRankNotations } from "./BoardNotations";
 import useGameStore from "../store/gameStore";
-import pieces_svg from '../assets'
+import pieces_svg from "../assets";
 
 const PROMOTION_PIECES = ["queen", "rook", "bishop", "knight"] as const;
 
@@ -24,7 +24,7 @@ const ChessBoard = () => {
                   rowIndex={rowIndex}
                   colIndex={colIndex}
                 />
-              ))
+              )),
             )}
           </div>
 

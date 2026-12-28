@@ -10,8 +10,8 @@
 - [x] Cannot capture its own pieces.
 - [x] Cannot move outside the board.
 - [x] En passant capture.
-- [ ] Promotion when reaching the opposite end.
-- [ ] Promotion choices: Queen, Rook, Bishop, Knight.
+- [x] Promotion when reaching the opposite end.
+- [x] Promotion choices: Queen, Rook, Bishop, Knight.
 
 ## **2. Rook**
 

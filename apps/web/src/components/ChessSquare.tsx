@@ -65,9 +65,9 @@ export function ChessSquare({ rowIndex, colIndex }: ChessSquareProps) {
 
       {piece && (
         <div className="relative z-10 w-full h-full flex items-center justify-center">
-          {pieces_svg[piece.type] ? (
+          {pieces_svg[`${piece.color}_${piece.type}`] ? (
             <img
-              src={pieces_svg[piece.type] || ""}
+              src={pieces_svg[`${piece.color}_${piece.type}`] || ""}
               alt={piece.type}
               className="w-2/3 h-2/3"
             />
