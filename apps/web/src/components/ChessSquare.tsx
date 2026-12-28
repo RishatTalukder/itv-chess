@@ -9,7 +9,7 @@ export type ChessSquareProps = {
 };
 
 export function ChessSquare({ rowIndex, colIndex }: ChessSquareProps) {
-  const { board, moves, setMoves, selectedSquare, setSelectedSquare, movePiece, setPossibleMoves } =
+  const { board, moves, selectedSquare, setSelectedSquare, movePiece, setPossibleMoves } =
     useGameStore();
   const piece = board[rowIndex][colIndex];
 

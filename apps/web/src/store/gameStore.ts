@@ -4,12 +4,14 @@ import { getPosibleMoves } from "../utils/moves";
 export type GameState = {
   board: (piece | null)[][];
   moves: number[][];
-  setMoves: (moves: number[][]) => void;
+  // setMoves: (moves: number[][]) => void;
   selectedSquare: number[];
+  lastMove: LastMove;
+  promotionSquare: number[] | null;
+  promotionPiece: (newType: "queen"| "rook" | "bishop" | "knight") => void;
   setSelectedSquare: (selectedSquare: number[]) => void;
   movePiece: (from: number[], to: number[]) => void;
   setPossibleMoves: (row: number | null, col: number | null) => void;
-  lastMove: LastMove;
 };
 
 export type LastMove = {
@@ -73,7 +75,12 @@ const useGameStore = create<GameState>((set) => ({
   lastMove: null,
   selectedSquare: [],
   moves: [],
+  promotionSquare: null,
 
+
+  promotionPiece: (newType) => {
+    return
+  },
   movePiece: (from, to) => {
     set((state) => {
       const board = state.board.map((row) => [...row]);
@@ -93,6 +100,12 @@ const useGameStore = create<GameState>((set) => ({
       board[toRow][toCol] = movingPiece;
       board[fromRow][fromCol] = null;
 
+      // checking if it a promotion square
+
+      if(movingPiece?.type === "pawn" && (toRow === 0 || toRow === 7)){
+       state.promotionSquare = to
+      }
+
       return {
         board: board,
         moves: [],
@@ -108,7 +121,7 @@ const useGameStore = create<GameState>((set) => ({
 
   setSelectedSquare: (selectedSquare) =>
     set((state) => ({ ...state, selectedSquare })),
-  setMoves: (moves) => set((state) => ({ ...state, moves })),
+  // setMoves: (moves) => set((state) => ({ ...state, moves })),
   setPossibleMoves: (row, col) =>
     set((state) => {
       if (row === null || col === null) return { ...state, moves: [] };
