@@ -22,3 +22,4 @@ venv/
 # OS
 .DS_Store
 Thumbs.db
+# apps/web/src/assets/pieces
