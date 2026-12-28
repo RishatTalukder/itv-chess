@@ -18,7 +18,7 @@ export const getPosibleMoves = (
 ) => {
   const piece = board[row][col];
 
-  console.log("piece", piece);
+  // console.log("piece", piece);
 
   if (!piece) return [];
 

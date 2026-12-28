@@ -1,15 +1,12 @@
-import { ChessSquare } from './ChessSquare';
-
+import { ChessSquare } from "./ChessSquare";
 import { BoardFileNotations, BoardRankNotations } from "./BoardNotations";
-import useGameStore from '../store/gameStore';
+import useGameStore from "../store/gameStore";
+import pieces_svg from '../assets'
 
-// type BoardProps = {
-//   board: (string | null)[][];
-// };
+const PROMOTION_PIECES = ["queen", "rook", "bishop", "knight"] as const;
 
 const ChessBoard = () => {
-
-  const board = useGameStore((state)=> state.board)
+  const { board, promotionSquare, promotionPiece } = useGameStore();
 
   return (
     <>
@@ -17,15 +14,46 @@ const ChessBoard = () => {
         {/* Rank notations */}
         <BoardRankNotations />
 
-        {/* chessboard */}
-        <div className="flex-1">
+        {/* Chessboard wrapper — added `relative` here */}
+        <div className="relative flex-1">
           <div className="grid grid-cols-8">
             {board.map((row, rowIndex: number) =>
               row.map((col, colIndex: number) => (
-                <ChessSquare key={`${rowIndex}-${colIndex}`}  rowIndex={rowIndex} colIndex={colIndex}  />
-              )),
+                <ChessSquare
+                  key={`${rowIndex}-${colIndex}`}
+                  rowIndex={rowIndex}
+                  colIndex={colIndex}
+                />
+              ))
             )}
           </div>
+
+          {/* Full-Board Promotion Overlay */}
+          {promotionSquare && (
+            <div className="absolute inset-0 z-50 bg-black/60 flex items-center justify-center">
+              <div className="bg-white p-4 rounded-lg shadow-xl flex gap-3">
+                {PROMOTION_PIECES.map((type) => {
+                  const svg = pieces_svg[type];
+                  return (
+                    <button
+                      key={type}
+                      type="button"
+                      onClick={() => promotionPiece(type)}
+                      className="w-16 h-16 flex items-center justify-center bg-gray-100 hover:bg-yellow-200 rounded-md transition-colors"
+                    >
+                      {svg ? (
+                        <img src={svg} alt={type} className="w-12 h-12" />
+                      ) : (
+                        <span className="capitalize font-semibold text-sm">
+                          {type}
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
         </div>
       </div>
 

@@ -79,7 +79,22 @@ const useGameStore = create<GameState>((set) => ({
 
 
   promotionPiece: (newType) => {
-    return
+    set((state) => {
+      if (!state.promotionSquare) return state;
+
+      const [row, col] = state.promotionSquare;
+      const board = state.board.map((row) => [...row]);
+      const currentPawn = board[row][col];
+
+      if(currentPawn) {
+        board[row][col] = { type: newType, color: currentPawn.color }
+      }
+
+      return {
+        board: board,
+        promotionSquare: null,
+      }
+    })
   },
   movePiece: (from, to) => {
     set((state) => {
@@ -102,14 +117,13 @@ const useGameStore = create<GameState>((set) => ({
 
       // checking if it a promotion square
 
-      if(movingPiece?.type === "pawn" && (toRow === 0 || toRow === 7)){
-       state.promotionSquare = to
-      }
+      const isPromotion = movingPiece?.type === "pawn" && (toRow === 0 || toRow === 7);
 
       return {
         board: board,
         moves: [],
         selectedSquare: [],
+        promotionSquare: isPromotion ? to : null,
         lastMove: {
           from: from,
           to: to,
