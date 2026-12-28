@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="200" height="200">
+  <defs>
+    <filter id="rook-shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="1" dy="3" stdDeviation="2"
+        flood-color="#1a1a2e" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#rook-shadow)" stroke="#1e1b18" stroke-width="3.2"
+     stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- Base -->
+    <path d="M17 90 Q14 80 27 76 L73 76 Q86 80 83 90 Z"
+      fill="#96ff66"/>
+
+    <!-- Tower body -->
+    <path d="M23 76 L27 39 L73 39 L77 76 Z"
+      fill="#9eff66"/>
+
+    <!-- Castle battlements -->
+    <path d="M25 41 L25 19 L36 19 L36 29
+      L44 29 L44 19 L56 19 L56 29
+      L64 29 L64 19 L75 19 L75 41 Z"
+      fill="#96ff66"/>
+
+    <!-- Base detail -->
+    <path d="M23 76 Q50 71 77 76"
+      fill="none" stroke="#97f461" stroke-width="3"/>
+
+    <!-- Eyes -->
+    <circle cx="40" cy="52" r="6" fill="#ffffff" stroke-width="2.5"/>
+    <circle cx="41.5" cy="50" r="2.3" fill="#1e1b18" stroke="none"/>
+
+    <circle cx="60" cy="50" r="5" fill="#ffffff" stroke-width="2.5"/>
+    <circle cx="58.5" cy="51" r="2" fill="#1e1b18" stroke="none"/>
+
+    <!-- Silly smile -->
+    <path d="M43 64 Q51 69 59 62"
+      fill="none" stroke-width="2.7"/>
+
+    <!-- Highlight -->
+    <path d="M31 35 Q50 32 69 35"
+      fill="none" stroke="#ffffff" stroke-width="2" opacity=".8"/>
+  </g>
+</svg>
