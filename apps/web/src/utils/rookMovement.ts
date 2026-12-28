@@ -1,62 +1,110 @@
 import type { GameState } from "../store/gameStore";
 import { isWithinBounds } from "./pawnMovement";
 
+type Board = GameState["board"];
+type Position = [number, number];
+
+export const checkSquare = (
+  board: GameState["board"],
+  row: number,
+  col: number,
+  pieceColor: "white" | "black",
+): { canMove: boolean; keepGoing: boolean } => {
+  const target = board[row][col];
+
+  if (target === null) {
+    return { canMove: true, keepGoing: true };
+  }
+
+  if (target.color !== pieceColor) {
+    return { canMove: true, keepGoing: false }; // Capture, then stop
+  }
+
+  return { canMove: false, keepGoing: false }; // Blocked by friendly piece
+};
+
+const getUpMoves = (
+  board: Board,
+  row: number,
+  col: number,
+  color: "white" | "black",
+): Position[] => {
+  const moves: Position[] = [];
+  for (let i = row - 1; i >= 0; i--) {
+    const { canMove, keepGoing } = checkSquare(board, i, col, color);
+    if (canMove) moves.push([i, col]);
+    if (!keepGoing) break;
+  }
+  return moves;
+};
+
+const getDownMoves = (
+  board: Board,
+  row: number,
+  col: number,
+  color: "white" | "black",
+): Position[] => {
+  const moves: Position[] = [];
+  for (let i = row + 1; i < 8; i++) {
+    const { canMove, keepGoing } = checkSquare(board, i, col, color);
+    if (canMove) moves.push([i, col]);
+    if (!keepGoing) break;
+  }
+  return moves;
+};
+
+const getLeftMoves = (
+  board: Board,
+  row: number,
+  col: number,
+  color: "white" | "black",
+): Position[] => {
+  const moves: Position[] = [];
+  for (let i = col - 1; i >= 0; i--) {
+    const { canMove, keepGoing } = checkSquare(board, row, i, color);
+    if (canMove) moves.push([row, i]);
+    if (!keepGoing) break;
+  }
+  return moves;
+};
+
+const getRightMoves = (
+  board: Board,
+  row: number,
+  col: number,
+  color: "white" | "black",
+): Position[] => {
+  const moves: Position[] = [];
+  for (let i = col + 1; i < 8; i++) {
+    const { canMove, keepGoing } = checkSquare(board, row, i, color);
+    if (canMove) moves.push([row, i]);
+    if (!keepGoing) break;
+  }
+  return moves;
+};
+
+// Reusable by both Rook and Queen
+export const getOrthogonalMoves = (
+  board: Board,
+  row: number,
+  col: number,
+  color: "white" | "black",
+): Position[] => {
+  return [
+    ...getUpMoves(board, row, col, color),
+    ...getDownMoves(board, row, col, color),
+    ...getLeftMoves(board, row, col, color),
+    ...getRightMoves(board, row, col, color),
+  ];
+};
+
 export const getRookMovement = (
-    board: GameState["board"], 
-    row: number, 
-    col: number, 
-    lastmove: GameState["lastMove"]
-) => {
-    const piece = board[row][col]!;
-    const moves = [];
+  board: Board,
+  row: number,
+  col: number,
+): Position[] => {
+  const piece = board[row][col];
+  if (!piece) return [];
 
-    // going up
-    for (let i = row - 1; i >= 0; i--) {
-        if (board[i][col] === null) {
-            moves.push([i, col]);
-        } else if (board[i][col]?.color !== piece.color) {
-            moves.push([i, col]);
-            break;
-        } else {
-            break;
-        }
-    }
-
-    // going down
-    for (let i = row + 1; i < 8; i++) {
-        if (board[i][col] === null) {
-            moves.push([i, col]);
-        } else if (board[i][col]?.color !== piece.color) {
-            moves.push([i, col]);
-            break;
-        } else {
-            break;
-        }
-    }
-
-    // going left
-    for (let i = col - 1; i >= 0; i--) {
-        if (board[row][i] === null) {
-            moves.push([row, i]);
-        } else if (board[row][i]?.color !== piece.color) {
-            moves.push([row, i]);
-            break;
-        } else {
-            break;
-        }
-    }
-
-    // going right
-    for (let i = col + 1; i < 8; i++) {
-        if (board[row][i] === null) {
-            moves.push([row, i]);
-        } else if (board[row][i]?.color !== piece.color) {
-            moves.push([row, i]);
-            break;
-        } else {
-            break;
-        }
-    }
-
-    return moves.filter((move) => isWithinBounds(move[0], move[1]));
-}
+  return getOrthogonalMoves(board, row, col, piece.color);
+};
