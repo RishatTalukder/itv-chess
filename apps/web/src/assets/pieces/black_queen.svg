@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="200" height="200">
+  <defs>
+    <filter id="sigma-shadow-qb" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="1" dy="3" stdDeviation="2" flood-color="#1a1a2e" flood-opacity="0.25" />
+    </filter>
+  </defs>
+
+  <g filter="url(#sigma-shadow-qb)" stroke="#1E1B18" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    
+    
+    <path d="M 16 90 C 15 80, 26 74, 34 74 L 66 74 C 74 74, 85 80, 84 90 Z" fill="#96FF66" />
+    <ellipse cx="50" cy="74" rx="22" ry="4.5" fill="#63d43b" />
+
+    
+    <path d="M 32 74 C 31 61, 39 54, 40 46 L 60 46 C 61 54, 69 61, 68 74 Z" fill="#96FF66" />
+
+    
+    <rect x="31" y="42" width="38" height="6" rx="3" fill="#46b823" />
+
+    
+    <path d="M 30 22 L 24 9 L 38 17 L 44 5 L 50 15 L 56 5 L 62 17 L 76 9 L 70 22 Z" fill="#46b823" />
+    
+    <circle cx="24" cy="8.5" r="2.6" fill="#96FF66" stroke-width="2.4" />
+    <circle cx="44" cy="4.5" r="2.6" fill="#96FF66" stroke-width="2.4" />
+    <circle cx="56" cy="4.5" r="2.6" fill="#96FF66" stroke-width="2.4" />
+    <circle cx="76" cy="8.5" r="2.6" fill="#96FF66" stroke-width="2.4" />
+
+    
+    <path d="M 32 22 C 32 14, 68 14, 68 22 L 69 30 C 69 35, 65 37, 63 40 L 60 47 L 50 51 L 40 47 L 37 40 C 35 37, 31 35, 31 30 Z" fill="#96FF66" />
+
+    
+    <path d="M 35 33 L 39 40" fill="none" stroke="#63d43b" stroke-width="2.4" />
+    <path d="M 65 33 L 61 40" fill="none" stroke="#63d43b" stroke-width="2.4" />
+
+    
+    <path d="M 47.5 46.5 Q 50 48.5 52.5 46.5" fill="none" stroke-width="2" />
+
+    
+    <path d="M 34 23 L 45 25.5" fill="none" stroke-width="3.2" />
+    <path d="M 66 23 L 55 25.5" fill="none" stroke-width="3.2" />
+
+    
+    <path d="M 36 27.5 L 44.5 28.5 L 44 31 L 36.5 30 Z" fill="#ffffff" stroke-width="2" />
+    <circle cx="41" cy="29.5" r="1.4" fill="#1E1B18" stroke="none" />
+
+    <path d="M 64 27.5 L 55.5 28.5 L 56 31 L 63.5 30 Z" fill="#ffffff" stroke-width="2" />
+    <circle cx="59" cy="29.5" r="1.4" fill="#1E1B18" stroke="none" />
+
+    
+    <path d="M 49 26 L 47 36 Q 50 38.5 53 36 L 51 26" fill="#96FF66" stroke-width="2.2" />
+
+    
+    <path d="M 44 41.5 Q 50 39.5 56 41.5" fill="none" stroke-width="2.2" />
+    <path d="M 45.5 42.5 Q 50 44.5 54.5 42.5" fill="none" stroke-width="1.8" />
+
+    
+    <path d="M 34 21 L 39 18" fill="none" stroke="#ffffff" stroke-width="2.2" opacity="0.85" />
+  </g>
+</svg>
