@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="200" height="200">
+  <defs>
+    <filter id="goofy-shadow-b" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="1" dy="3" stdDeviation="2" flood-color="#1a1a2e" flood-opacity="0.25" />
+    </filter>
+  </defs>
+
+  <g filter="url(#goofy-shadow-b)" stroke="#1E1B18" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    
+    
+    <path d="M 18 90 C 16 80, 26 74, 34 74 L 66 74 C 74 74, 84 80, 82 90 Z" fill="#96FF66" />
+    <ellipse cx="50" cy="74" rx="20" ry="4.5" fill="#63d43b" />
+
+    
+    <path d="M 60 15 C 68 13, 73 20, 68 25 C 76 26, 79 34, 71 39 C 77 43, 75 51, 67 53 C 72 58, 69 65, 62 66 Z" fill="#46b823" />
+
+    
+    <path d="M 32 74 C 30 56, 36 44, 35 35 C 24 38, 16 37, 15 29 C 14 21, 23 19, 32 20 C 37 14, 48 11, 56 14 C 66 19, 68 38, 66 56 L 67 74 Z" fill="#96FF66" />
+
+    
+    <path d="M 41 16 L 37 5 L 48 13 Z" fill="#96FF66" />
+    <path d="M 52 13 L 57 3 L 61 15 Z" fill="#96FF66" />
+
+    
+    <circle cx="21" cy="27" r="1.8" fill="#1E1B18" stroke="none" />
+    <path d="M 16 32 Q 25 36 33 32" fill="none" stroke-width="2.5" />
+    <rect x="21" y="34" width="4" height="4.5" rx="1" fill="#ffffff" stroke-width="2" />
+
+    
+    <circle cx="42" cy="23" r="6" fill="#ffffff" stroke-width="2.5" />
+    <circle cx="40.5" cy="21.5" r="2.3" fill="#1E1B18" stroke="none" />
+
+    
+    <circle cx="53.5" cy="25" r="4.2" fill="#ffffff" stroke-width="2.5" />
+    <circle cx="52.5" cy="26" r="1.7" fill="#1E1B18" stroke="none" />
+
+    
+    <path d="M 47 17 A 10 10 0 0 1 54 19" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.8" />
+  </g>
+</svg>
