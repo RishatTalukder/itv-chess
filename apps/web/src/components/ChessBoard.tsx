@@ -33,7 +33,9 @@ const ChessBoard = () => {
             <div className="absolute inset-0 z-50 bg-black/60 flex items-center justify-center">
               <div className="bg-white p-4 rounded-lg shadow-xl flex gap-3">
                 {PROMOTION_PIECES.map((type) => {
-                  const svg = pieces_svg[type];
+                  const svg = pieces_svg[`${board[promotionSquare[0]][promotionSquare[1]]!.color}_${
+                    type
+                  }`];
                   return (
                     <button
                       key={type}

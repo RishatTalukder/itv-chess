@@ -57,13 +57,13 @@
 
 ## **6. King**
 
-- [ ] Move one square horizontally.
-- [ ] Move one square vertically.
-- [ ] Move one square diagonally.
-- [ ] Can capture opponent pieces.
-- [ ] Cannot capture own pieces.
-- [ ] Cannot move outside the board.
-- [ ] Cannot move into an attacked square.
+- [x] Move one square horizontally.
+- [x] Move one square vertically.
+- [x] Move one square diagonally.
+- [x] Can capture opponent pieces.
+- [x] Cannot capture own pieces.
+- [x] Cannot move outside the board.
+- [x] Cannot move into an attacked square.
 - [ ] Cannot move while leaving its own king in check.
 - [ ] Kingside castling.
 - [ ] Queenside castling.
