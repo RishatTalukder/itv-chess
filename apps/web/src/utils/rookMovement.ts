@@ -1,8 +1,8 @@
 import type { GameState } from "../store/gameStore";
 import { isWithinBounds } from "./pawnMovement";
 
-type Board = GameState["board"];
-type Position = [number, number];
+export type Board = GameState["board"];
+export type Position = [number, number];
 
 export const checkSquare = (
   board: GameState["board"],
@@ -10,6 +10,11 @@ export const checkSquare = (
   col: number,
   pieceColor: "white" | "black",
 ): { canMove: boolean; keepGoing: boolean } => {
+
+  if (!isWithinBounds(row, col)) {
+    return { canMove: false, keepGoing: false };
+  }
+
   const target = board[row][col];
 
   if (target === null) {
