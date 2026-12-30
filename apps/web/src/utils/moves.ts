@@ -1,5 +1,6 @@
 import type { GameState } from "../store/gameStore";
 import { getBishopMovement } from "./bishopMovement";
+import { getKingMoves } from "./kingMovement";
 import { getKnightMoves } from "./knightMovement";
 import { getPawnMoves } from "./pawnMovement";
 import { getQueenMovement } from "./queenMovement";
@@ -11,7 +12,7 @@ const moveGenerators = {
   knight: getKnightMoves,
   bishop: getBishopMovement,
   queen: getQueenMovement,
-  king: () => {},
+  king: getKingMoves,
 };
 
 export const getPosibleMoves = (

@@ -75,7 +75,7 @@
 
 ## **7. General Movement Rules**
 
-- [ ] Prevent movement beyond board boundaries.
+- [x] Prevent movement beyond board boundaries.
 - [ ] Prevent capturing own pieces.
 - [ ] Allow capturing opponent pieces.
 - [ ] Prevent sliding pieces from passing through other pieces.
