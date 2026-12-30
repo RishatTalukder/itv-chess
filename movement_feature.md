@@ -15,45 +15,45 @@
 
 ## **2. Rook**
 
-- [ ] Move horizontally.
-- [ ] Move vertically.
-- [ ] Move multiple squares in one direction.
-- [ ] Cannot move through occupied squares.
-- [ ] Can capture opponent pieces.
-- [ ] Cannot capture own pieces.
-- [ ] Stop movement at the first occupied square.
-- [ ] Cannot move outside the board.
+- [x] Move horizontally.
+- [x] Move vertically.
+- [x] Move multiple squares in one direction.
+- [x] Cannot move through occupied squares.
+- [x] Can capture opponent pieces.
+- [x] Cannot capture own pieces.
+- [x] Stop movement at the first occupied square.
+- [x] Cannot move outside the board.
 
 ## **3. Bishop**
 
-- [ ] Move diagonally in all four directions.
-- [ ] Move multiple squares diagonally.
-- [ ] Cannot move through occupied squares.
-- [ ] Can capture opponent pieces.
-- [ ] Cannot capture own pieces.
-- [ ] Stop movement at the first occupied square.
-- [ ] Cannot move outside the board.
+- [x] Move diagonally in all four directions.
+- [x] Move multiple squares diagonally.
+- [x] Cannot move through occupied squares.
+- [x] Can capture opponent pieces.
+- [x] Cannot capture own pieces.
+- [x] Stop movement at the first occupied square.
+- [x] Cannot move outside the board.
 
 ## **4. Knight**
 
-- [ ] Move in an L-shaped pattern.
-- [ ] Move in all eight possible directions.
-- [ ] Can jump over other pieces.
-- [ ] Can capture opponent pieces.
-- [ ] Cannot capture own pieces.
-- [ ] Cannot move outside the board.
+- [x] Move in an L-shaped pattern.
+- [x] Move in all eight possible directions.
+- [x] Can jump over other pieces.
+- [x] Can capture opponent pieces.
+- [x] Cannot capture own pieces.
+- [x] Cannot move outside the board.
 
 ## **5. Queen**
 
-- [ ] Move horizontally.
-- [ ] Move vertically.
-- [ ] Move diagonally.
-- [ ] Move multiple squares in any allowed direction.
-- [ ] Cannot move through occupied squares.
-- [ ] Can capture opponent pieces.
-- [ ] Cannot capture own pieces.
-- [ ] Stop movement at the first occupied square.
-- [ ] Cannot move outside the board.
+- [x] Move horizontally.
+- [x] Move vertically.
+- [x] Move diagonally.
+- [x] Move multiple squares in any allowed direction.
+- [x] Cannot move through occupied squares.
+- [x] Can capture opponent pieces.
+- [x] Cannot capture own pieces.
+- [x] Stop movement at the first occupied square.
+- [x] Cannot move outside the board.
 
 ## **6. King**
 
