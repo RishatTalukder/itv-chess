@@ -4,7 +4,7 @@ import { getKingMoves } from "./kingMovement";
 import { getKnightMoves } from "./knightMovement";
 import { getPawnMoves } from "./pawnMovement";
 import { getQueenMovement } from "./queenMovement";
-import { getRookMovement } from "./rookMovement";
+import { getRookMovement, type Position } from "./rookMovement";
 
 const moveGenerators = {
   pawn: getPawnMoves,
@@ -20,7 +20,7 @@ export const getPosibleMoves = (
   row: number,
   col: number,
   lastMove: GameState["lastMove"]
-) => {
+): Position[] => {
   const piece = board[row][col];
 
   // console.log("piece", piece);

@@ -17,18 +17,18 @@ export function ChessSquare({ rowIndex, colIndex }: ChessSquareProps) {
     (move) => move[0] === rowIndex && move[1] === colIndex,
   );
 
-  const isSelected =
+  const isSelected = selectedSquare &&
     selectedSquare[0] === rowIndex && selectedSquare[1] === colIndex;
 
   const onSquareClick = () => {
 
     if(isSelected) {
       setPossibleMoves(null, null);
-      setSelectedSquare([]);
+      setSelectedSquare(null);
       return;
     }
 
-    if (selectedSquare.length === 2 && isPossibleMove){
+    if (selectedSquare?.length === 2 && isPossibleMove){
       movePiece(selectedSquare, [rowIndex, colIndex]);
       return;
     }
@@ -38,7 +38,7 @@ export function ChessSquare({ rowIndex, colIndex }: ChessSquareProps) {
       setSelectedSquare([rowIndex, colIndex]);
     } else {
       setPossibleMoves(rowIndex, colIndex);
-      setSelectedSquare([]);
+      setSelectedSquare(null);
     }
   };
 

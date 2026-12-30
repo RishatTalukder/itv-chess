@@ -1,4 +1,5 @@
 import { type GameState } from "../store/gameStore";
+import type { Position } from "./rookMovement";
 
 export const isWithinBounds = (row: number, col: number) => {
   return row >= 0 && row <= 7 && col >= 0 && col <= 7;
@@ -11,7 +12,7 @@ const getEnPassantMove = (
   color: "white" | "black",
   direction: number,
   lastMove: GameState["lastMove"],
-) => {
+): Position | null => {
   if (!lastMove) return null;
 
   const { from, to, piece } = lastMove;
@@ -41,7 +42,7 @@ const getSingleStepMove = (
   row: number,
   col: number,
   direction: number,
-) => {
+): Position | null => {
   const nextRow = row + direction;
 
   if (isWithinBounds(nextRow, col) && board[nextRow][col] === null) {
@@ -57,7 +58,7 @@ const getDoubleStepMove = (
   col: number,
   color: "white" | "black",
   direction: number,
-) => {
+): Position | null => {
   const startingRow = color === "white" ? 6 : 1;
 
   const nextRow = row + direction * 2;
@@ -103,13 +104,13 @@ export const getPawnMoves = (
   row: number,
   col: number,
   lastMove: GameState["lastMove"],
-) => {
+): Position[] => {
   // const startingRows = [6,1];
   const pawn = board[row][col];
 
   const direction = pawn!.color === "white" ? -1 : 1;
 
-  const moves = [];
+  const moves: Position[] = [];
 
   const singleStepMove = getSingleStepMove(board, row, col, direction);
 

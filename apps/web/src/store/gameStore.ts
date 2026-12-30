@@ -1,23 +1,24 @@
 import { create } from "zustand";
 import { getPosibleMoves } from "../utils/moves";
+import type { Position } from "../utils/rookMovement";
 
 export type GameState = {
   board: (piece | null)[][];
-  moves: number[][];
-  // setMoves: (moves: number[][]) => void;
-  selectedSquare: number[];
+  moves: Position[];
+  // setMoves: (moves: Position[]) => void;
+  selectedSquare: Position | null;
   lastMove: LastMove;
-  promotionSquare: number[] | null;
+  promotionSquare: Position | null;
   ischecked: boolean;
   promotionPiece: (newType: "queen" | "rook" | "bishop" | "knight") => void;
-  setSelectedSquare: (selectedSquare: number[]) => void;
-  movePiece: (from: number[], to: number[]) => void;
+  setSelectedSquare: (selectedSquare: Position | null) => void;
+  movePiece: (from: Position, to: Position) => void;
   setPossibleMoves: (row: number | null, col: number | null) => void;
 };
 
 export type LastMove = {
-  from: number[];
-  to: number[];
+  from: Position;
+  to: Position;
   piece: piece;
 } | null;
 
@@ -74,10 +75,12 @@ const useGameStore = create<GameState>((set) => ({
     ],
   ],
   lastMove: null,
-  selectedSquare: [],
+  selectedSquare: null,
   moves: [],
   promotionSquare: null,
   ischecked: false,
+  black_king: [],
+  white_king: [],
 
 
   promotionPiece: (newType) => {
@@ -91,6 +94,18 @@ const useGameStore = create<GameState>((set) => ({
       if (currentPawn) {
         board[row][col] = { type: newType, color: currentPawn.color };
       }
+
+      state.lastMove = {
+        ...state.lastMove!,
+        piece: board[row][col]!
+      }
+
+      const isSeeingKing = getPosibleMoves(
+        state.board,
+        row,
+        col,
+        state.lastMove
+      )
 
       return {
         board: board,
@@ -125,7 +140,7 @@ const useGameStore = create<GameState>((set) => ({
       return {
         board: board,
         moves: [],
-        selectedSquare: [],
+        selectedSquare: null,
         promotionSquare: isPromotion ? to : null,
         lastMove: {
           from: from,
