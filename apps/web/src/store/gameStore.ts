@@ -9,7 +9,11 @@ export type GameState = {
   selectedSquare: Position | null;
   lastMove: LastMove;
   promotionSquare: Position | null;
-  ischecked: boolean;
+  isChecked: boolean;
+  kingPosition: {
+    black : Position;
+    white : Position;
+  }
   promotionPiece: (newType: "queen" | "rook" | "bishop" | "knight") => void;
   setSelectedSquare: (selectedSquare: Position | null) => void;
   movePiece: (from: Position, to: Position) => void;
@@ -78,9 +82,11 @@ const useGameStore = create<GameState>((set) => ({
   selectedSquare: null,
   moves: [],
   promotionSquare: null,
-  ischecked: false,
-  black_king: [],
-  white_king: [],
+  isChecked: false,
+  kingPosition: {
+    black: [0, 4],
+    white: [7, 4],
+  },
 
 
   promotionPiece: (newType) => {
@@ -91,24 +97,37 @@ const useGameStore = create<GameState>((set) => ({
       const board = state.board.map((row) => [...row]);
       const currentPawn = board[row][col];
 
-      if (currentPawn) {
-        board[row][col] = { type: newType, color: currentPawn.color };
-      }
+      if (!currentPawn) return state;
 
-      state.lastMove = {
+      const promotionPiece: piece = {
+        type: newType,
+        color: currentPawn.color,
+      };
+
+      board[row][col] = promotionPiece;
+
+
+      const updatedLastMove = {
         ...state.lastMove!,
         piece: board[row][col]!
       }
 
-      const isSeeingKing = getPosibleMoves(
+      const nextPossibleMoves = getPosibleMoves(
         state.board,
         row,
         col,
         state.lastMove
       )
 
+      const isChecked = nextPossibleMoves.some(([moveRow, moveCol]) => {
+        const target = state.board[moveRow][moveCol]
+        return target?.type === "king" && target.color !== promotionPiece.color
+      })
+
       return {
-        board: board,
+        board,
+        lastMove: updatedLastMove,
+        isChecked,
         promotionSquare: null,
       };
     });
@@ -137,10 +156,30 @@ const useGameStore = create<GameState>((set) => ({
       const isPromotion =
         movingPiece?.type === "pawn" && (toRow === 0 || toRow === 7);
 
+      const newLastMove: LastMove = {
+        from,
+        to,
+        piece: movingPiece!,
+      };
+
+      const nextPossibleMoves = getPosibleMoves(
+        board,
+        toRow,
+        toCol,
+        newLastMove
+      )
+
+      const isChecked = nextPossibleMoves.some(([mRow, mCol]) => {
+        const target = board[mRow][mCol];
+        return target?.type === "king" && target.color !== movingPiece?.color;
+      });
+
+
       return {
         board: board,
         moves: [],
         selectedSquare: null,
+        isChecked: isPromotion ? false : isChecked,
         promotionSquare: isPromotion ? to : null,
         lastMove: {
           from: from,
