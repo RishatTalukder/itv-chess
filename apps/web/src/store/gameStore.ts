@@ -1,11 +1,11 @@
 import { create } from "zustand";
 import { getPosibleMoves } from "../utils/moves";
 import type { Position } from "../utils/rookMovement";
+import { INITIAL_BOARD, type piece } from "../constans/initialBoard";
 
 export type GameState = {
   board: (piece | null)[][];
   moves: Position[];
-  // setMoves: (moves: Position[]) => void;
   selectedSquare: Position | null;
   lastMove: LastMove;
   promotionSquare: Position | null;
@@ -26,58 +26,10 @@ export type LastMove = {
   piece: piece;
 } | null;
 
-export type piece = {
-  type: "pawn" | "rook" | "knight" | "bishop" | "queen" | "king";
-  color: "white" | "black";
-};
+
 
 const useGameStore = create<GameState>((set) => ({
-  board: [
-    [
-      { type: "rook", color: "black" },
-      { type: "knight", color: "black" },
-      { type: "bishop", color: "black" },
-      { type: "queen", color: "black" },
-      { type: "king", color: "black" },
-      { type: "bishop", color: "black" },
-      { type: "knight", color: "black" },
-      { type: "rook", color: "black" },
-    ],
-    [
-      { type: "pawn", color: "black" },
-      { type: "pawn", color: "black" },
-      { type: "pawn", color: "black" },
-      { type: "pawn", color: "black" },
-      { type: "pawn", color: "black" },
-      { type: "pawn", color: "black" },
-      { type: "pawn", color: "black" },
-      { type: "pawn", color: "black" },
-    ],
-    [null, null, null, null, null, null, null, null],
-    [null, null, null, null, null, null, null, null],
-    [null, null, null, null, null, null, null, null],
-    [null, null, null, null, null, null, null, null],
-    [
-      { type: "pawn", color: "white" },
-      { type: "pawn", color: "white" },
-      { type: "pawn", color: "white" },
-      { type: "pawn", color: "white" },
-      { type: "pawn", color: "white" },
-      { type: "pawn", color: "white" },
-      { type: "pawn", color: "white" },
-      { type: "pawn", color: "white" },
-    ],
-    [
-      { type: "rook", color: "white" },
-      { type: "knight", color: "white" },
-      { type: "bishop", color: "white" },
-      { type: "queen", color: "white" },
-      { type: "king", color: "white" },
-      { type: "bishop", color: "white" },
-      { type: "knight", color: "white" },
-      { type: "rook", color: "white" },
-    ],
-  ],
+  board: INITIAL_BOARD,
   lastMove: null,
   selectedSquare: null,
   moves: [],
@@ -181,11 +133,7 @@ const useGameStore = create<GameState>((set) => ({
         selectedSquare: null,
         isChecked: isPromotion ? false : isChecked,
         promotionSquare: isPromotion ? to : null,
-        lastMove: {
-          from: from,
-          to: to,
-          piece: movingPiece!,
-        },
+        lastMove: newLastMove,
       };
     });
   },
