@@ -1,4 +1,5 @@
-import type { GameState } from "../store/gameStore";
+import type { Board } from "../constans/initialBoard";
+import type { LastMove } from "../store/gameStore";
 import { getBishopMovement } from "./bishopMovement";
 import { getKingMoves } from "./kingMovement";
 import { getKnightMoves } from "./knightMovement";
@@ -16,10 +17,10 @@ const moveGenerators = {
 };
 
 export const getPosibleMoves = (
-  board: GameState["board"],
+  board: Board,
   row: number,
   col: number,
-  lastMove: GameState["lastMove"]
+  lastMove: LastMove
 ): Position[] => {
   const piece = board[row][col];
 

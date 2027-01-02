@@ -1,11 +1,12 @@
+import type { Board } from "../constans/initialBoard";
 import type { GameState } from "../store/gameStore";
 import { isWithinBounds } from "./pawnMovement";
 
-export type Board = GameState["board"];
+
 export type Position = [number, number];
 
 export const checkSquare = (
-  board: GameState["board"],
+  board: Board,
   row: number,
   col: number,
   pieceColor: "white" | "black",

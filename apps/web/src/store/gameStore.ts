@@ -11,9 +11,9 @@ export type GameState = {
   promotionSquare: Position | null;
   isChecked: boolean;
   kingPosition: {
-    black : Position;
-    white : Position;
-  }
+    black: Position;
+    white: Position;
+  };
   promotionPiece: (newType: "queen" | "rook" | "bishop" | "knight") => void;
   setSelectedSquare: (selectedSquare: Position | null) => void;
   movePiece: (from: Position, to: Position) => void;
@@ -26,8 +26,6 @@ export type LastMove = {
   piece: piece;
 } | null;
 
-
-
 const useGameStore = create<GameState>((set) => ({
   board: INITIAL_BOARD,
   lastMove: null,
@@ -39,7 +37,6 @@ const useGameStore = create<GameState>((set) => ({
     black: [0, 4],
     white: [7, 4],
   },
-
 
   promotionPiece: (newType) => {
     set((state) => {
@@ -58,23 +55,22 @@ const useGameStore = create<GameState>((set) => ({
 
       board[row][col] = promotionPiece;
 
-
       const updatedLastMove = {
         ...state.lastMove!,
-        piece: board[row][col]!
-      }
+        piece: board[row][col]!,
+      };
 
       const nextPossibleMoves = getPosibleMoves(
         state.board,
         row,
         col,
-        state.lastMove
-      )
+        state.lastMove,
+      );
 
       const isChecked = nextPossibleMoves.some(([moveRow, moveCol]) => {
-        const target = state.board[moveRow][moveCol]
-        return target?.type === "king" && target.color !== promotionPiece.color
-      })
+        const target = state.board[moveRow][moveCol];
+        return target?.type === "king" && target.color !== promotionPiece.color;
+      });
 
       return {
         board,
@@ -118,14 +114,13 @@ const useGameStore = create<GameState>((set) => ({
         board,
         toRow,
         toCol,
-        newLastMove
-      )
+        newLastMove,
+      );
 
       const isChecked = nextPossibleMoves.some(([mRow, mCol]) => {
         const target = board[mRow][mCol];
         return target?.type === "king" && target.color !== movingPiece?.color;
       });
-
 
       return {
         board: board,
